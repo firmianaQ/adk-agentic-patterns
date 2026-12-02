@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.adk/
+
+# Secrets & local config (NEVER commit real API keys)
+.env
+.env.*
+!.env.example
+
+# Media / large render outputs
+*.mp4
+*.mkv
+*.webm
+*.wav
+*.opus
+.dub_cache/
+public/demos/
+out/
+
+# Node / Remotion
+node_modules/
+.remotion/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
