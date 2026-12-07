@@ -37,7 +37,7 @@ def build_specialist_agents() -> tuple[SequentialAgent, SequentialAgent, LlmAgen
         model=DEEPSEEK_MODEL,
         description="Calculates leg-by-leg driving distance and duration from city_day_plan.",
         instruction=(
-            "你是行前路程管家。上一步已经敲定游览顺序：\n"
+            "你是路线测算子智能体。上一步已经敲定游览顺序：\n"
             "{city_day_plan}\n\n"
             "请按顺序逐段调用 `calculate_driving_route`（注意传入正确的 `city_hint`，如 杭州）"
             "测算每段公里数与驾车耗时，汇总总路程耗时并给出穿衣打包建议（纯文本 Markdown，不使用 Emoji）。"
@@ -103,11 +103,11 @@ def build_specialist_agents() -> tuple[SequentialAgent, SequentialAgent, LlmAgen
         model=DEEPSEEK_MODEL,
         description="Merges parallel overseas intel into a concise pre-trip briefing.",
         instruction=(
-            "你是出境游汇总专员。请综合三位并行情报员的结果：\n"
+            "你是出境游汇总专员。请综合三位并行子智能体的结果：\n"
             "- 目的地天气：{overseas_weather}\n"
             "- 当日汇率：{overseas_fx}\n"
             "- 景点与假期：{overseas_landmark}\n\n"
-            "输出结构清晰的出境行前简报（纯文本 Markdown，不使用 Emoji）。"
+            "输出结构清晰的出境出行简报（纯文本 Markdown，不使用 Emoji）。"
         ),
         output_key="overseas_briefing",
     )
