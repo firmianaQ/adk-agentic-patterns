@@ -1,0 +1,6 @@
+# Local SQLite databases generated during runs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3

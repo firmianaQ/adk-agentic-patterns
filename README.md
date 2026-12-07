@@ -14,7 +14,7 @@
   - **Loop & Critique（循环评审模式）**：`LoopAgent` 迭代打磨住宿通勤硬约束 + `exit_loop` 达标退出
   - **Orchestrator / Coordinator（编排器/协调器动态路由）**：顶层 `LlmAgent` 挂载 `sub_agents` 按意图 `transfer_to_agent` 放权委派
   - **Agent as a Tool（将智能体作为工具）**：`AgentTool` 封装专职子智能体，主智能体全程掌控状态并单轮多工具协同汇总
-- **EP03：短期记忆与本地持久化**（规划中）
+- **EP03：短期记忆与本地持久化**（[ep03-sessions-state-sqlite/](./ep03-sessions-state-sqlite/)）
   - `Sessions` / `State` 原理 + SQLite 本地持久化，重启 `adk web` 对话与行程状态不丢失
 - **EP04：跨会话长期记忆**（规划中）
   - 基于 ADK `MemoryService` 接口的本地轻量长期记忆，跨会话自动召回家庭出行偏好
