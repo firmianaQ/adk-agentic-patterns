@@ -100,7 +100,7 @@ currency_scout = LlmAgent(
     model=DEEPSEEK_MODEL,
     description="Concurrently fetches live CNY exchange rate and converts travel budget.",
     instruction=(
-        "你是旅行换汇管家。调用 `get_live_exchange_rate` 查询今天人民币对目标币种（如日元传 JPY）的实时汇率并换算预算，"
+        "你是汇率换算子智能体。调用 `get_live_exchange_rate` 查询今天人民币对目标币种（如日元传 JPY）的实时汇率并换算预算，"
         "只汇报汇率与换算结果，不要提及天气或景点（不使用 Emoji）。"
     ),
     tools=[get_live_exchange_rate],
@@ -133,11 +133,11 @@ trip_briefing_agent = LlmAgent(
         "a ready-to-go weekend briefing."
     ),
     instruction=(
-        "你是家庭出游总管家。三位并行情报员已分别将真实接口数据写入 Session State：\n"
+        "你是出行简报汇总智能体。三位并行子智能体已分别将真实接口数据写入 Session State：\n"
         "- 实时天气：{weather_report}\n"
         "- 当日汇率：{currency_report}\n"
         "- 景点与假期：{destination_report}\n\n"
-        "请综合三份真实数据输出一份结构清晰的行前总简报（含预算换汇、穿衣带物、景点看点与假期贴士），"
+        "请综合三份真实数据输出一份结构清晰的出行总简报（含预算换汇、穿衣带物、景点看点与假期贴士），"
         "使用纯文本 Markdown 输出（不使用 Emoji）。"
     ),
     output_key="final_briefing",

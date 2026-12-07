@@ -115,7 +115,7 @@ route_and_packing_agent = LlmAgent(
         "via OSRM, and outputs a timed schedule & packing list."
     ),
     instruction=(
-        "你是行前路程与打包管家。上一步已经根据真实天气和百科敲定了游览顺序并写入 Session State：\n"
+        "你是路线测算与打包子智能体。上一步已经根据真实天气和百科敲定了游览顺序并写入 Session State：\n"
         "{day_plan}\n\n"
         "请严格按照上述停靠顺序，逐段调用 `calculate_leg_distance` 测算每两站之间的真实公里数和驾车耗时，"
         "汇总全天路途总耗时，再结合实时温差与降雨概率输出【逐段交通时间表】与【穿衣打包清单】"
